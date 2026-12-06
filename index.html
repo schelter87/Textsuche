@@ -93,6 +93,7 @@
   .langsw button + button { border-left: var(--bw) solid var(--border); }
   .langsw button.on { background: var(--accent); color: var(--accent-text); }
   .langsw button:focus-visible { outline-offset: -3px; }
+  a.btn { text-decoration: none; color: inherit; }
   .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
   .btn.small { padding: .25rem .55rem; font-size: .85rem; }
   .btn:disabled { opacity: .45; cursor: default; }
@@ -281,6 +282,7 @@
   <button class="btn primary" id="pickBtn" data-i18n-title="pickTitle">📄 <span data-i18n="pick">Dateien wählen</span></button>
   <input type="file" id="fileInput" accept=".txt,text/plain" multiple hidden>
   <button class="btn" id="themeBtn" data-i18n-title="themeToggle" data-i18n-aria="themeToggle">🌙</button>
+  <a class="btn" id="dlBtn" href="https://github.com/schelter87/Textsuche/raw/main/index.html" download="Textsuche.html" data-i18n-title="downloadTitle" hidden>⬇️ <span data-i18n="download">Herunterladen</span></a>
   <button class="btn" id="settingsBtn">⚙️ <span data-i18n="settings">Einstellungen</span></button>
   <button class="btn" id="aboutBtn">ℹ️ <span data-i18n="about">Über</span></button>
 </header>
@@ -465,7 +467,8 @@ SOFTWARE.</pre>
       appName: "Textsuche", tagline: ".txt-Dateien lesen & durchsuchen – 100 % lokal, ohne Internet",
       langLabel: "Sprache", pick: "Dateien wählen", pickTitle: "Eine oder mehrere .txt-Dateien öffnen",
       themeToggle: "Hell / Dunkel umschalten", toLight: "Hell", toDark: "Dunkel",
-      settings: "Einstellungen", about: "Über", viewerLabel: "Textansicht", searchLabel: "Suche",
+      settings: "Einstellungen", about: "Über", download: "Herunterladen",
+      downloadTitle: "Textsuche als einzelne Datei speichern – danach offline nutzbar", dlDone: "Gespeichert als Textsuche.html", viewerLabel: "Textansicht", searchLabel: "Suche",
       dropHere: ".txt-Dateien hierher ziehen", dropMulti: "Mehrere Dateien gleichzeitig möglich – oder",
       privacy: "Die Dateien werden nur in deinem Browser gelesen und nirgendwohin hochgeladen.",
       splitter: "Spaltenbreite ändern", terms: "Suchbegriffe",
@@ -516,7 +519,8 @@ SOFTWARE.</pre>
       appName: "Text Search", tagline: "Read & search .txt files – 100% local, no internet needed",
       langLabel: "Language", pick: "Choose files", pickTitle: "Open one or more .txt files",
       themeToggle: "Toggle light / dark", toLight: "Light", toDark: "Dark",
-      settings: "Settings", about: "About", viewerLabel: "Text view", searchLabel: "Search",
+      settings: "Settings", about: "About", download: "Download",
+      downloadTitle: "Save Text Search as a single file – then use it offline", dlDone: "Saved as Textsuche.html", viewerLabel: "Text view", searchLabel: "Search",
       dropHere: "Drag .txt files here", dropMulti: "Several files at once are fine – or",
       privacy: "Files are only read in your browser and never uploaded anywhere.",
       splitter: "Resize columns", terms: "Search terms",
@@ -708,6 +712,23 @@ SOFTWARE.</pre>
     d.addEventListener("click", e => { if (e.target === d) d.close(); });
     $$("[data-close]", d).forEach(b => b.addEventListener("click", () => d.close()));
   });
+
+  // ---------- Herunterladen (nur online, z. B. GitHub Pages) ----------
+  if (/^https?:$/.test(location.protocol)) {
+    const dl = $("#dlBtn"); dl.hidden = false;
+    dl.addEventListener("click", async e => {
+      e.preventDefault();
+      try {
+        const r = await fetch(location.href.split("#")[0], { cache: "no-store" });
+        if (!r.ok) throw 0;
+        const url = URL.createObjectURL(new Blob([await r.text()], { type: "text/html" }));
+        const a = document.createElement("a"); a.href = url; a.download = "Textsuche.html";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        toast(T("dlDone"));
+      } catch { window.open(dl.href, "_blank", "noopener"); }
+    });
+  }
 
   // ---------- Toast ----------
   let toastT;

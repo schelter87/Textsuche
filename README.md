@@ -15,9 +15,18 @@ Ein kleines, lokales Werkzeug zum Lesen und Durchsuchen von `.txt`-Dateien – e
 - Sprache umschaltbar: Deutsch / English
 - Erkennt UTF-8, UTF-16 und ältere Windows-Dateien (ANSI / Windows-1252)
 
-## Benutzung
+## Online nutzen & herunterladen
 
-`index.html` herunterladen und per Doppelklick im Browser öffnen. Keine Installation, kein Internet nötig.
+▶ **Online:** <https://schelter87.github.io/Textsuche/>
+
+⬇️ **Herunterladen** (eine Datei, danach offline nutzbar):
+
+- Auf der Online-Seite oben auf **„⬇️ Herunterladen“** klicken – oder
+- [**index.html direkt herunterladen**](https://github.com/schelter87/Textsuche/raw/main/index.html) (Rechtsklick → „Ziel speichern unter …“) – oder
+- hier im Repo auf `index.html` klicken und rechts oben auf das Symbol **„Download raw file“** – oder
+- grüner Knopf **„Code“ → „Download ZIP“**
+
+Die Datei per Doppelklick im Browser öffnen. Keine Installation, kein Internet nötig.
 
 Tastenkürzel: `F3` / `Strg+G` nächster Treffer · `Umschalt+F3` vorheriger Treffer · `Strg+F` ins Suchfeld
 
@@ -38,9 +47,18 @@ A small, local tool for reading and searching `.txt` files – a single HTML fil
 - Switchable language: Deutsch / English
 - Detects UTF-8, UTF-16 and older Windows files (ANSI / Windows-1252)
 
-### Usage
+### Use online & download
 
-Download `index.html` and open it in your browser by double-clicking. No installation, no internet needed.
+▶ **Online:** <https://schelter87.github.io/Textsuche/>
+
+⬇️ **Download** (a single file, then usable offline):
+
+- Click **“⬇️ Download”** at the top of the online page – or
+- [**download index.html directly**](https://github.com/schelter87/Textsuche/raw/main/index.html) (right-click → “Save link as …”) – or
+- click `index.html` in this repo, then the **“Download raw file”** icon at the top right – or
+- green **“Code” → “Download ZIP”** button
+
+Open the file in your browser by double-clicking. No installation, no internet needed.
 
 Shortcuts: `F3` / `Ctrl+G` next match · `Shift+F3` previous match · `Ctrl+F` focus search box
 
