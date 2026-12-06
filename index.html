@@ -33,7 +33,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="schelter87">
 <meta name="theme-color" content="#2563eb">
-<title>Textsuche</title>
+<title>Textsuche – .txt-Dateien offline lesen und durchsuchen</title>
+<meta name="description" content="Textsuche: kostenloses Open-Source-Werkzeug, um eine oder mehrere .txt-Dateien direkt im Browser zu lesen und nach mehreren Begriffen gleichzeitig zu durchsuchen – farbige Markierungen, Trefferliste mit Zeilennummern, Hell-/Dunkelmodus, hoher Kontrast, Zoom. 100 % lokal und offline, ohne Upload.">
+<meta name="keywords" content="Textsuche, Text Search, txt durchsuchen, Textdateien durchsuchen, mehrere Dateien durchsuchen, Volltextsuche, offline, lokal, Datenschutz, ohne Upload, Browser, Barrierefreiheit, Dunkelmodus, hoher Kontrast, Open Source, MIT">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://schelter87.github.io/Textsuche/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Textsuche">
+<meta property="og:title" content="Textsuche – .txt-Dateien offline lesen und durchsuchen">
+<meta property="og:description" content="Mehrere .txt-Dateien im Browser lesen und gleichzeitig nach mehreren Begriffen durchsuchen. 100 % lokal, ohne Upload, Deutsch/Englisch.">
+<meta property="og:url" content="https://schelter87.github.io/Textsuche/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Textsuche – .txt-Dateien offline lesen und durchsuchen">
+<meta name="twitter:description" content="Mehrere .txt-Dateien im Browser lesen und durchsuchen – lokal, offline, ohne Upload.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Textsuche",
+  "alternateName": "Text Search",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Webbrowser (Windows, macOS, Linux, Android, iOS)",
+  "description": "Lokales Werkzeug zum Lesen und Durchsuchen von .txt-Dateien im Browser. Mehrere Dateien und mehrere Suchbegriffe gleichzeitig, farbige Markierungen, Trefferliste, Hell-/Dunkelmodus, hoher Kontrast, Zoom. Läuft offline, ohne Upload.",
+  "url": "https://schelter87.github.io/Textsuche/",
+  "downloadUrl": "https://github.com/schelter87/Textsuche/raw/main/index.html",
+  "codeRepository": "https://github.com/schelter87/Textsuche",
+  "softwareVersion": "1.0",
+  "inLanguage": ["de", "en"],
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Person", "name": "schelter87", "url": "https://github.com/schelter87" }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M18 14h20l10 10v26H18z' fill='%23fff'/%3E%3Ccircle cx='36' cy='38' r='7' fill='none' stroke='%232563eb' stroke-width='4'/%3E%3Cpath d='M41 43l6 6' stroke='%232563eb' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root, [data-theme="light"] {
@@ -244,6 +278,13 @@
     border: var(--bw) solid var(--border); border-radius: var(--radius); padding: .7rem .9rem; background: var(--bg);
     font-family: var(--reader-font); font-size: var(--reader-size); line-height: var(--lh);
   }
+  html[lang="de"] .about-en, html[lang="en"] .about-de { display: none; }
+  #aboutDlg h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+  #aboutDlg ul { padding-left: 1.2rem; margin: .3rem 0; }
+  #aboutDlg li { margin: .2rem 0; }
+  #aboutDlg dt { font-weight: 600; margin-top: .6rem; }
+  #aboutDlg dd { margin: .15rem 0 0 1rem; }
+  kbd { font-family: ui-monospace, Consolas, monospace; font-size: .85em; padding: .05rem .35rem; border: var(--bw) solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--soft); }
   pre.lic { white-space: pre-wrap; font-size: .8rem; background: var(--bg); border: var(--bw) solid var(--border); border-radius: var(--radius); padding: .8rem; }
 
   #toast {
@@ -268,6 +309,7 @@
 </style>
 </head>
 <body>
+<noscript><p style="padding:1rem;margin:0;background:#fff3cd;color:#000">Textsuche braucht JavaScript. Die Beschreibung steht unter „Über“ weiter unten im Quelltext. · Text Search needs JavaScript.</p></noscript>
 <header>
   <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><path d="M18 14h20l10 10v26H18z" fill="var(--panel)"/><circle cx="36" cy="38" r="7" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M41 43l6 6" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg>
   <div>
@@ -417,7 +459,153 @@
 <dialog id="aboutDlg" aria-labelledby="aboutTitle">
   <div class="dlg-head"><h2 id="aboutTitle">ℹ️ <span data-i18n="aboutTitle">Über Textsuche</span></h2><button class="btn small" data-close data-i18n-aria="close" aria-label="Schließen">✕</button></div>
   <div class="dlg-body">
-    <div data-i18n-html="aboutBody"></div>
+    <article class="about-de" lang="de" id="ueber">
+      <p><strong>Textsuche</strong> ist ein kostenloses, quelloffenes Werkzeug zum <strong>Lesen und Durchsuchen von Textdateien (.txt)</strong> direkt im Browser. Eine oder mehrere Dateien lassen sich hineinziehen. Links steht der Text zum Lesen, rechts gibst du Suchbegriffe ein. Jeder Begriff wird in einer eigenen Farbe markiert, und eine Trefferliste zeigt jede Fundstelle mit Zeilennummer an. Das Werkzeug ist eine einzige HTML-Datei und funktioniert <strong>komplett offline</strong>, ohne Installation, ohne Anmeldung und ohne Internetverbindung.</p>
+
+      <h3>Funktionen</h3>
+      <ul>
+        <li><strong>Mehrere Dateien gleichzeitig:</strong> .txt-Dateien per Drag &amp; Drop oder über „Dateien wählen“ laden. Jede Datei bekommt einen eigenen Reiter. Andere Dateitypen werden mit einem Hinweis übersprungen, doppelt geladene Dateien werden erkannt.</li>
+        <li><strong>Lesebereich:</strong> Der vollständige Text wird mit Zeilen-, Wort- und Größenangabe angezeigt.</li>
+        <li><strong>Mehrere Suchbegriffe:</strong> einer pro Zeile oder mit Komma bzw. Semikolon getrennt. Wortgruppen mit Leerzeichen sind erlaubt. Jeder Begriff bekommt eine eigene Markierungsfarbe.</li>
+        <li><strong>Suchoptionen:</strong> Groß-/Kleinschreibung beachten, nur ganze Wörter finden, in allen geöffneten Dateien oder nur in der aktuellen suchen.</li>
+        <li><strong>Treffer-Navigation:</strong> mit „Weiter“ und „Zurück“ von Fundstelle zu Fundstelle, auch über Dateigrenzen hinweg. Ein Zähler zeigt die Position, zum Beispiel „3 / 17“.</li>
+        <li><strong>Begriff-Übersicht:</strong> Für jeden Begriff zeigt ein farbiger Chip die Anzahl in der aktuellen Datei und in allen Dateien. Ein Klick springt zum nächsten Treffer genau dieses Begriffs.</li>
+        <li><strong>Trefferliste:</strong> nach Dateien gruppiert, mit Zeilennummer und Textausschnitt. Ein Klick öffnet die Fundstelle im Lesebereich.</li>
+        <li><strong>Trefferliste kopieren:</strong> alle Fundstellen als Text in die Zwischenablage, etwa für Notizen oder Berichte.</li>
+        <li><strong>Herunterladen:</strong> Auf der Online-Version speichert der Knopf „Herunterladen“ das komplette Werkzeug als eine Datei für die Offline-Nutzung.</li>
+        <li><strong>Zweisprachig:</strong> Deutsch und Englisch, jederzeit umschaltbar.</li>
+        <li><strong>Drucken:</strong> Beim Drucken oder Speichern als PDF wird nur der Text mit den Markierungen ausgegeben.</li>
+      </ul>
+
+      <h3>Darstellung und Barrierefreiheit</h3>
+      <ul>
+        <li>Heller und dunkler Modus oder automatisch nach Systemeinstellung</li>
+        <li>Hoher Kontrast für bessere Lesbarkeit</li>
+        <li>Zoom für die ganze Oberfläche von 60 bis 220 %</li>
+        <li>Getrennte Schriftarten für die Oberfläche und den Lesetext, darunter gut lesbare Schriften wie Verdana sowie Atkinson Hyperlegible und OpenDyslexic, falls diese auf dem Gerät installiert sind</li>
+        <li>Einstellbare Schriftgröße, Zeilenabstand und Zeilenumbruch</li>
+        <li>Eigene Farben für Akzent, Schrift, Hintergrund, Flächen, Rahmen und den aktuellen Treffer</li>
+        <li>Einstellbare Rahmenstärke und Ecken-Rundung</li>
+        <li>Vollständig mit der Tastatur bedienbar, mit sichtbarem Fokus und Beschriftungen für Screenreader</li>
+        <li>Verschiebbare Trennlinie zwischen Lese- und Suchspalte</li>
+      </ul>
+
+      <h3>Tastenkürzel</h3>
+      <ul>
+        <li><kbd>F3</kbd> oder <kbd>Strg</kbd>+<kbd>G</kbd>: nächster Treffer</li>
+        <li><kbd>Umschalt</kbd>+<kbd>F3</kbd>: vorheriger Treffer</li>
+        <li><kbd>Strg</kbd>+<kbd>F</kbd>: ins Suchfeld springen</li>
+        <li><kbd>Strg</kbd>+<kbd>Enter</kbd> im Suchfeld: nächster Treffer</li>
+        <li><kbd>Entf</kbd> auf einem Datei-Reiter: Datei schließen</li>
+        <li>Pfeiltasten auf der Trennlinie: Spaltenbreite ändern, Doppelklick setzt sie zurück</li>
+      </ul>
+
+      <h3>Datenschutz</h3>
+      <ul>
+        <li><strong>Keine Uploads:</strong> Dateien werden ausschließlich im eigenen Browser gelesen und verlassen das Gerät nicht.</li>
+        <li><strong>Keine Verbindungen nach außen:</strong> keine Schriften, Skripte oder Bilder aus dem Internet, keine Statistik, keine Werbung, keine Cookies.</li>
+        <li><strong>Lokal gespeichert</strong> werden nur die Einstellungen, die gewählte Sprache und die zuletzt eingegebenen Suchbegriffe, damit sie beim nächsten Öffnen wieder da sind. Die Inhalte der Dateien werden nicht gespeichert.</li>
+      </ul>
+      <p><button class="btn small" data-wipe>🗑️ Lokal gespeicherte Daten löschen</button></p>
+
+      <h3>Unterstützte Dateien</h3>
+      <p>Textdateien mit der Endung <code>.txt</code> in UTF-8, UTF-16 sowie in älteren Windows-Kodierungen (ANSI / Windows-1252). Umlaute und Sonderzeichen werden automatisch richtig erkannt. Windows-, Mac- und Linux-Zeilenenden werden einheitlich behandelt.</p>
+
+      <h3>Häufige Fragen</h3>
+      <dl>
+        <dt>Werden meine Dateien hochgeladen?</dt>
+        <dd>Nein. Alles passiert lokal im Browser, auch in der Online-Version.</dd>
+        <dt>Funktioniert Textsuche ohne Internet?</dt>
+        <dd>Ja. Einmal herunterladen, dann per Doppelklick im Browser öffnen, auch ganz ohne Netzverbindung.</dd>
+        <dt>Muss ich etwas installieren?</dt>
+        <dd>Nein. Ein aktueller Browser wie Firefox, Chrome, Edge oder Safari genügt.</dd>
+        <dt>Kann ich PDF- oder Word-Dateien durchsuchen?</dt>
+        <dd>Nein, Textsuche ist bewusst auf .txt-Dateien beschränkt. Texte aus anderen Formaten lassen sich vorher als .txt speichern.</dd>
+        <dt>Wie viele Dateien kann ich laden?</dt>
+        <dd>Es gibt keine feste Grenze. Sehr viele oder sehr große Dateien machen die Suche je nach Gerät langsamer. In der Trefferliste werden pro Datei bis zu 300 Fundstellen angezeigt, alle weiteren erreichst du mit „Weiter“.</dd>
+        <dt>Wie werden meine Einstellungen zurückgesetzt?</dt>
+        <dd>In den Einstellungen über „Alles zurücksetzen“ oder hier mit „Lokal gespeicherte Daten löschen“.</dd>
+      </dl>
+
+      <h3>Technik</h3>
+      <p>Eine einzelne HTML-Datei mit HTML, CSS und JavaScript, ohne Frameworks, Bibliotheken oder Build-Schritt. Der Quellcode ist offen einsehbar und darf unter der MIT-Lizenz frei verwendet, verändert und weitergegeben werden.</p>
+
+      <p class="hint">Version 1.0 · 2026 · von schelter87</p>
+    </article>
+
+    <article class="about-en" lang="en" id="about">
+      <p><strong>Text Search</strong> (Textsuche) is a free, open-source tool for <strong>reading and searching text files (.txt)</strong> right in your browser. Drop in one or more files: the text appears on the left for reading, and you enter search terms on the right. Each term is highlighted in its own colour, and a match list shows every occurrence with its line number. The tool is a single HTML file and works <strong>completely offline</strong>, with no installation, no sign-up and no internet connection.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li><strong>Multiple files at once:</strong> load .txt files via drag &amp; drop or “Choose files”. Each file gets its own tab. Other file types are skipped with a notice, and duplicates are detected.</li>
+        <li><strong>Reading area:</strong> shows the full text with line, word and size information.</li>
+        <li><strong>Multiple search terms:</strong> one per line or separated by commas or semicolons. Phrases with spaces are allowed. Each term gets its own highlight colour.</li>
+        <li><strong>Search options:</strong> match case, whole words only, search all open files or just the current one.</li>
+        <li><strong>Match navigation:</strong> “Next” and “Previous” move from match to match, also across files. A counter shows your position, e.g. “3 / 17”.</li>
+        <li><strong>Term overview:</strong> a coloured chip per term shows its count in the current file and in all files. A click jumps to the next match of exactly that term.</li>
+        <li><strong>Match list:</strong> grouped by file, with line number and text excerpt. A click opens the match in the reading area.</li>
+        <li><strong>Copy match list:</strong> copy all matches as text to the clipboard, e.g. for notes or reports.</li>
+        <li><strong>Download:</strong> on the online version, the “Download” button saves the complete tool as a single file for offline use.</li>
+        <li><strong>Bilingual:</strong> German and English, switchable at any time.</li>
+        <li><strong>Printing:</strong> printing or saving as PDF outputs just the text with its highlights.</li>
+      </ul>
+
+      <h3>Display and accessibility</h3>
+      <ul>
+        <li>Light and dark mode, or automatic based on your system setting</li>
+        <li>High contrast for better legibility</li>
+        <li>Zoom for the whole interface from 60 to 220%</li>
+        <li>Separate fonts for the interface and the reading text, including legible fonts such as Verdana as well as Atkinson Hyperlegible and OpenDyslexic if installed on your device</li>
+        <li>Adjustable font size, line spacing and line wrap</li>
+        <li>Custom colours for accent, text, background, panels, borders and the current match</li>
+        <li>Adjustable border width and corner rounding</li>
+        <li>Fully keyboard-operable, with visible focus and labels for screen readers</li>
+        <li>Resizable divider between the reading and search columns</li>
+      </ul>
+
+      <h3>Keyboard shortcuts</h3>
+      <ul>
+        <li><kbd>F3</kbd> or <kbd>Ctrl</kbd>+<kbd>G</kbd>: next match</li>
+        <li><kbd>Shift</kbd>+<kbd>F3</kbd>: previous match</li>
+        <li><kbd>Ctrl</kbd>+<kbd>F</kbd>: jump to the search box</li>
+        <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> in the search box: next match</li>
+        <li><kbd>Del</kbd> on a file tab: close the file</li>
+        <li>Arrow keys on the divider: resize the columns; double-click resets them</li>
+      </ul>
+
+      <h3>Privacy</h3>
+      <ul>
+        <li><strong>No uploads:</strong> files are read only inside your own browser and never leave your device.</li>
+        <li><strong>No outside connections:</strong> no fonts, scripts or images from the internet, no analytics, no ads, no cookies.</li>
+        <li><strong>Stored locally</strong> are only your settings, the chosen language and the last search terms, so they are back the next time you open the tool. File contents are never stored.</li>
+      </ul>
+      <p><button class="btn small" data-wipe>🗑️ Delete locally stored data</button></p>
+
+      <h3>Supported files</h3>
+      <p>Text files with the <code>.txt</code> extension in UTF-8, UTF-16 and older Windows encodings (ANSI / Windows-1252). Accented letters and special characters are detected automatically. Windows, Mac and Linux line endings are handled the same way.</p>
+
+      <h3>Frequently asked questions</h3>
+      <dl>
+        <dt>Are my files uploaded?</dt>
+        <dd>No. Everything happens locally in the browser, even in the online version.</dd>
+        <dt>Does Text Search work without internet?</dt>
+        <dd>Yes. Download it once, then open it in your browser by double-clicking, even with no connection at all.</dd>
+        <dt>Do I need to install anything?</dt>
+        <dd>No. A current browser such as Firefox, Chrome, Edge or Safari is enough.</dd>
+        <dt>Can I search PDF or Word files?</dt>
+        <dd>No, Text Search is deliberately limited to .txt files. Text from other formats can be saved as .txt first.</dd>
+        <dt>How many files can I load?</dt>
+        <dd>There is no fixed limit. Very many or very large files make searching slower depending on your device. The match list shows up to 300 matches per file; you reach the rest with “Next”.</dd>
+        <dt>How do I reset my settings?</dt>
+        <dd>Use “Reset everything” in the settings, or “Delete locally stored data” here.</dd>
+      </dl>
+
+      <h3>Technology</h3>
+      <p>A single HTML file using HTML, CSS and JavaScript, with no frameworks, libraries or build step. The source code is open and may be freely used, modified and shared under the MIT License.</p>
+
+      <p class="hint">Version 1.0 · 2026 · by schelter87</p>
+    </article>
     <h3 style="font-size:1rem" data-i18n="license">Lizenz</h3>
     <pre class="lic" id="licText" lang="en">MIT License
 
@@ -464,7 +652,7 @@ SOFTWARE.</pre>
   // ---------- Sprachen / Languages ----------
   const I18N = {
     de: {
-      appName: "Textsuche", tagline: ".txt-Dateien lesen & durchsuchen – 100 % lokal, ohne Internet",
+      appName: "Textsuche", docTitle: "Textsuche – .txt-Dateien offline lesen und durchsuchen", tagline: ".txt-Dateien lesen & durchsuchen – 100 % lokal, ohne Internet",
       langLabel: "Sprache", pick: "Dateien wählen", pickTitle: "Eine oder mehrere .txt-Dateien öffnen",
       themeToggle: "Hell / Dunkel umschalten", toLight: "Hell", toDark: "Dunkel",
       settings: "Einstellungen", about: "Über", download: "Herunterladen",
@@ -490,19 +678,8 @@ SOFTWARE.</pre>
       sBorders: "Rahmen", sBw: "Rahmenstärke", sRadius: "Ecken-Rundung", sPreview: "Vorschau",
       previewText: 'Das ist ein <mark class="hl" style="--hc:#fde047">Beispieltext</mark> mit einem <mark class="hl cur" style="--hc:#86efac">aktuellen Treffer</mark> und normalem Fließtext.',
       resetAll: "Alles zurücksetzen", done: "Fertig", aboutTitle: "Über Textsuche", license: "Lizenz", author: "Autor",
-      aboutBody: `<p><strong>Textsuche</strong> öffnet eine oder mehrere <code>.txt</code>-Dateien, zeigt den Text links zum Lesen an und markiert rechts eingegebene Suchbegriffe farbig – in der aktuellen Datei oder in allen geöffneten Dateien.</p>
-        <p>Alles läuft lokal in deinem Browser. Es wird nichts hochgeladen, es wird keine Internetverbindung gebraucht. Einstellungen werden (falls der Browser es erlaubt) nur lokal gespeichert.</p>
-        <h3 style="font-size:1rem">Bedienung</h3>
-        <ul>
-          <li>.txt-Dateien ins Fenster ziehen oder „Dateien wählen“ klicken.</li>
-          <li>Suchbegriffe rechts eingeben – einer pro Zeile oder mit Komma getrennt.</li>
-          <li><kbd>F3</kbd> / <kbd>Strg</kbd>+<kbd>G</kbd>: nächster Treffer · <kbd>Umschalt</kbd>+<kbd>F3</kbd>: vorheriger Treffer · <kbd>Strg</kbd>+<kbd>F</kbd>: ins Suchfeld.</li>
-          <li>Auf einen Begriff-Chip klicken springt zum nächsten Treffer dieses Begriffs.</li>
-          <li>Auf eine Trefferzeile klicken öffnet die Datei an dieser Stelle.</li>
-          <li>Die Trennlinie zwischen den Spalten lässt sich mit der Maus verschieben (Doppelklick = zurücksetzen).</li>
-        </ul>`,
       fonts: { system: "System (Standard)", arial: "Arial / Helvetica", verdana: "Verdana (gut lesbar)", tahoma: "Tahoma", trebuchet: "Trebuchet MS", serif: "Georgia (Serifen)", times: "Times New Roman", mono: "Monospace (Schreibmaschine)", atkinson: "Atkinson Hyperlegible (falls installiert)", dyslexic: "OpenDyslexic (falls installiert)" },
-      settingsReset: "Einstellungen zurückgesetzt", cantRead: f => `Konnte „${f}“ nicht lesen.`,
+      settingsReset: "Einstellungen zurückgesetzt", wiped: "Lokal gespeicherte Daten gelöscht", cantRead: f => `Konnte „${f}“ nicht lesen.`,
       loaded: n => n === 1 ? "1 Datei geladen" : `${n} Dateien geladen`, already: n => `${n} bereits offen`,
       ignored: n => `${n} ignoriert (nur .txt erlaubt)`, badTerms: "Suchbegriffe konnten nicht verarbeitet werden.",
       closeFile: f => `${f} schließen`, closeFileTitle: "Datei schließen", addMore: "Weitere Dateien hinzufügen",
@@ -516,7 +693,7 @@ SOFTWARE.</pre>
       copyHead: "Textsuche – Suchbegriffe: ", nf: "de-DE"
     },
     en: {
-      appName: "Text Search", tagline: "Read & search .txt files – 100% local, no internet needed",
+      appName: "Text Search", docTitle: "Text Search – read and search .txt files offline", tagline: "Read & search .txt files – 100% local, no internet needed",
       langLabel: "Language", pick: "Choose files", pickTitle: "Open one or more .txt files",
       themeToggle: "Toggle light / dark", toLight: "Light", toDark: "Dark",
       settings: "Settings", about: "About", download: "Download",
@@ -542,19 +719,8 @@ SOFTWARE.</pre>
       sBorders: "Borders", sBw: "Border width", sRadius: "Corner rounding", sPreview: "Preview",
       previewText: 'This is a <mark class="hl" style="--hc:#fde047">sample text</mark> with a <mark class="hl cur" style="--hc:#86efac">current match</mark> and normal body text.',
       resetAll: "Reset everything", done: "Done", aboutTitle: "About Text Search", license: "License", author: "Author",
-      aboutBody: `<p><strong>Text Search</strong> opens one or more <code>.txt</code> files, shows the text on the left for reading and highlights the search terms you enter on the right in colour – in the current file or across all open files.</p>
-        <p>Everything runs locally in your browser. Nothing is uploaded and no internet connection is needed. Settings are stored locally only (if the browser allows it).</p>
-        <h3 style="font-size:1rem">How to use</h3>
-        <ul>
-          <li>Drag .txt files into the window or click “Choose files”.</li>
-          <li>Enter search terms on the right – one per line or separated by commas.</li>
-          <li><kbd>F3</kbd> / <kbd>Ctrl</kbd>+<kbd>G</kbd>: next match · <kbd>Shift</kbd>+<kbd>F3</kbd>: previous match · <kbd>Ctrl</kbd>+<kbd>F</kbd>: jump to search box.</li>
-          <li>Clicking a term chip jumps to the next match of that term.</li>
-          <li>Clicking a match line opens the file at that position.</li>
-          <li>Drag the divider between the columns to resize them (double-click = reset).</li>
-        </ul>`,
       fonts: { system: "System (default)", arial: "Arial / Helvetica", verdana: "Verdana (very legible)", tahoma: "Tahoma", trebuchet: "Trebuchet MS", serif: "Georgia (serif)", times: "Times New Roman", mono: "Monospace (typewriter)", atkinson: "Atkinson Hyperlegible (if installed)", dyslexic: "OpenDyslexic (if installed)" },
-      settingsReset: "Settings reset", cantRead: f => `Could not read “${f}”.`,
+      settingsReset: "Settings reset", wiped: "Locally stored data deleted", cantRead: f => `Could not read “${f}”.`,
       loaded: n => n === 1 ? "1 file loaded" : `${n} files loaded`, already: n => `${n} already open`,
       ignored: n => `${n} ignored (.txt only)`, badTerms: "Search terms could not be processed.",
       closeFile: f => `Close ${f}`, closeFileTitle: "Close file", addMore: "Add more files",
@@ -576,7 +742,7 @@ SOFTWARE.</pre>
 
   function applyLang() {
     root.lang = LANG;
-    document.title = T("appName");
+    document.title = T("docTitle");
     $$("[data-i18n]").forEach(el => el.textContent = T(el.dataset.i18n));
     $$("[data-i18n-html]").forEach(el => el.innerHTML = T(el.dataset.i18nHtml));
     $$("[data-i18n-title]").forEach(el => el.title = T(el.dataset.i18nTitle));
@@ -729,6 +895,16 @@ SOFTWARE.</pre>
       } catch { window.open(dl.href, "_blank", "noopener"); }
     });
   }
+
+  // ---------- Lokale Daten löschen ----------
+  $$("[data-wipe]").forEach(b => b.addEventListener("click", () => {
+    try { Object.keys(localStorage).filter(k => k.startsWith("textsuche.")).forEach(k => localStorage.removeItem(k)); } catch {}
+    S = JSON.parse(JSON.stringify(DEFAULTS)); applySettings(); toast(T("wiped"));
+  }));
+  // #ueber / #about öffnet die Über-Seite direkt
+  const openFromHash = () => { if (/^#(ueber|about|info)$/i.test(location.hash)) { openDlg($("#aboutDlg")); requestAnimationFrame(() => { $("#aboutDlg .dlg-body").scrollTop = 0; }); } };
+  window.addEventListener("hashchange", openFromHash);
+  setTimeout(openFromHash, 0);
 
   // ---------- Toast ----------
   let toastT;

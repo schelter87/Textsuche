@@ -17,7 +17,7 @@ Ein kleines, lokales Werkzeug zum Lesen und Durchsuchen von `.txt`-Dateien – e
 
 ## Online nutzen & herunterladen
 
-▶ **Online:** <https://schelter87.github.io/Textsuche/>
+▶ **Online:** <https://schelter87.github.io/Textsuche/> · ℹ️ [Über / Hilfe](https://schelter87.github.io/Textsuche/#ueber)
 
 ⬇️ **Herunterladen** (eine Datei, danach offline nutzbar):
 
@@ -49,7 +49,7 @@ A small, local tool for reading and searching `.txt` files – a single HTML fil
 
 ### Use online & download
 
-▶ **Online:** <https://schelter87.github.io/Textsuche/>
+▶ **Online:** <https://schelter87.github.io/Textsuche/> · ℹ️ [About / help](https://schelter87.github.io/Textsuche/#about)
 
 ⬇️ **Download** (a single file, then usable offline):
 
