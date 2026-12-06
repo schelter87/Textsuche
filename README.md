@@ -30,6 +30,17 @@ Die Datei per Doppelklick im Browser öffnen. Keine Installation, kein Internet 
 
 Tastenkürzel: `F3` / `Strg+G` nächster Treffer · `Umschalt+F3` vorheriger Treffer · `Strg+F` ins Suchfeld
 
+## Windows-Programm (portable .exe)
+
+[**Textsuche.exe herunterladen**](https://github.com/schelter87/Textsuche/raw/main/Textsuche.exe) (ca. 130 KB, Windows 10/11, 64 Bit)
+
+- Keine Installation – einfach starten, z. B. auch vom USB-Stick
+- Öffnet die Textsuche in einem **eigenen Fenster** (App-Modus von Microsoft Edge); ohne Edge im Standard-Browser
+- Enthält genau dieselbe Textsuche wie `index.html`, läuft komplett offline
+- Legt beim Start nur eine Kopie der Seite im Temp-Ordner von Windows ab – keine Einträge in der Registry, keine weiteren Dateien
+
+Die Datei ist nicht digital signiert. Beim ersten Start zeigt Windows deshalb ggf. „Der Computer wurde durch Windows geschützt“ → **„Weitere Informationen“ → „Trotzdem ausführen“**. Der Quellcode des Starters liegt offen im Ordner [`windows/`](windows/) und lässt sich mit `windows/build.sh` (MinGW-w64) selbst bauen.
+
 ---
 
 ## English
@@ -61,6 +72,17 @@ A small, local tool for reading and searching `.txt` files – a single HTML fil
 Open the file in your browser by double-clicking. No installation, no internet needed.
 
 Shortcuts: `F3` / `Ctrl+G` next match · `Shift+F3` previous match · `Ctrl+F` focus search box
+
+### Windows program (portable .exe)
+
+[**Download Textsuche.exe**](https://github.com/schelter87/Textsuche/raw/main/Textsuche.exe) (approx. 130 KB, Windows 10/11, 64-bit)
+
+- No installation – just run it, e.g. from a USB stick
+- Opens Text Search in its **own window** (Microsoft Edge app mode); without Edge, in the default browser
+- Contains exactly the same Text Search as `index.html` and runs completely offline
+- On start it only places a copy of the page in the Windows temp folder – no registry entries, no other files
+
+The file is not digitally signed, so on first launch Windows may show “Windows protected your PC” → **“More info” → “Run anyway”**. The launcher's source code is open in the [`windows/`](windows/) folder and can be built yourself with `windows/build.sh` (MinGW-w64).
 
 ---
 
